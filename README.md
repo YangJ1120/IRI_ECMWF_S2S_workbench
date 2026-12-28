@@ -2,15 +2,16 @@
 
 Windows 单机便携桌面工具：从 IRI 下载 ECMWF CY49 S2S 2 m 气温（`2t`），按固定的 2021–2024 年基线做偏差、幅度订正，输出 101 成员 Excel 明细表、两张 300 dpi PNG 图和时间序列 CSV。界面中的所有步骤都在一个窗口内完成，下载范围和绘图时效可选。
 
-> **公开仓库说明**：本仓库只公开源码、构建说明、地图底图和图标。2021–2024 年观测聚合数据、区域权重、观测月气候态及包含这些内容的订正 bundle（`assets\calibration\` 下的数据文件）**不包含在本仓库中**，也不能通过公开 Release 分发。公开源码需要配合另行授权的私有校准资产才能运行订正/出图；详见 [`assets/calibration/README.md`](assets/calibration/README.md)。
+> **公开仓库说明**：本仓库只公开源码、构建说明、地图底图和图标。2021–2024 年观测聚合数据、区域权重、观测月气候态及包含这些内容的订正 bundle（`assets\calibration\` 下的数据文件）**不包含在本仓库中**，也不会通过公开 Release 分发。公开仓库的 Release 只提供不含私有数据的源码备份（见下）。公开源码需要配合另行授权的私有校准资产才能运行订正/出图；详见 [`assets/calibration/README.md`](assets/calibration/README.md)。
 
 - 项目根目录：本 README 所在目录。
 - 本地构建目录：`dist\IRI_S2S_Workbench\`（由打包命令生成，不提交）。
 - 完整便携版 zip：本地构建或由项目作者私下提供给授权用户（不提交到本仓库）。
+- 公开源码备份 Release：[`v1.0.0-source`](https://github.com/YangJ1120/IRI_ECMWF_S2S_workbench/releases/tag/v1.0.0-source)，附件 `IRI_ECMWF_S2S_workbench_v1.0.0_source_only.zip` 只含受版本控制的公开源码、测试、文档和底图，**不是完整便携版**。
 
 ## 1. 直接使用（需取得完整的便携版）
 
-完整便携版包含私有校准资产，由项目作者私下交付；本公开仓库不含该压缩包。拿到完整便携包后：
+完整便携版包含私有校准资产，由项目作者私下交付；本公开仓库不含该压缩包。如果你拿到的是源码备份 Release（`source_only.zip`），请按 §1.1 配置私有校准资产后从源码运行，或向项目作者取得完整便携版。拿到完整便携包后：
 
 1. 把整个 `IRI_S2S_Workbench` 文件夹复制到目标电脑任意目录（可含中文、空格）；不要只复制 `.exe`，同目录的 `_internal` 必须一起保留。
 2. 双击 `IRI_S2S_Workbench.exe`。无需安装 Python、无需联网安装依赖；目标电脑需为 64 位 Windows。
@@ -43,7 +44,7 @@ Windows 单机便携桌面工具：从 IRI 下载 ECMWF CY49 S2S 2 m 气温（`2
    cd IRI_S2S_Workbench
    ```
 
-   也可以在 GitHub 页面点 **Code → Download ZIP**，解压后进入该目录。
+   也可以下载 [源码备份 Release](https://github.com/YangJ1120/IRI_ECMWF_S2S_workbench/releases/tag/v1.0.0-source) 的 `IRI_ECMWF_S2S_workbench_v1.0.0_source_only.zip`（只含公开源码，不含私有校准资产），或在 GitHub 页面点 **Code → Download ZIP**，解压后进入该目录。
 
 2. 把私有交付中的 7 个文件按原文件名复制到 `assets\calibration\`，即：
 
