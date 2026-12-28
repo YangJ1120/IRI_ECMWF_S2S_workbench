@@ -34,12 +34,12 @@ Windows 单机便携桌面工具：从 IRI 下载 ECMWF CY49 S2S 2 m 气温（`2
 
 如果你只下载了本公开仓库，但已经从项目作者处单独拿到私有校准资产，可以按下列步骤把两者结合。这里说的“私有校准资产”是指 §3.0 列出的 **7 个校准文件**（含两个 `.npz` bundle）；仅有 2021–2024 年原始观测表或参考 Excel 还不够。
 
-下文以仓库名为 `IRI_S2S_Workbench`、地址为 `https://github.com/YangJ1120/IRI_S2S_Workbench.git` 为例；如果实际仓库地址不同，请替换相应 URL。
+本仓库地址为 `https://github.com/YangJ1120/IRI_ECMWF_S2S_workbench.git`，克隆后的本地目录名以实际命令为准（下文的命令以 `IRI_S2S_Workbench` 作为示例目录名）。
 
 1. 下载源码并进入仓库根目录（即包含 `README.md`、`requirements.txt` 和 `s2s_app` 文件夹的目录）：
 
    ```powershell
-   git clone https://github.com/YangJ1120/IRI_S2S_Workbench.git
+   git clone https://github.com/YangJ1120/IRI_ECMWF_S2S_workbench.git IRI_S2S_Workbench
    cd IRI_S2S_Workbench
    ```
 
