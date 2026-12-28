@@ -30,6 +30,62 @@ Windows 单机便携桌面工具：从 IRI 下载 ECMWF CY49 S2S 2 m 气温（`2
 | 绘图时效 | 前两周（第 1–14 天）/ 前四周（第 1–28 天）/ 自定义（1–46） | 默认第 1–14 个预报日，共 14 个逐日值（起报日为第 1 天）。第 k 个预报日 = 起报日 + (k−1) 天（对应 IRI lead = k−0.5 天）。 |
 | 输出目录 | 默认 `<应用目录>\outputs`，可「浏览」选择 | 每次运行保存为 `YYYYMMDD_101\` 或 `YYYYMMDD_control\`；已有且有效的文件自动复用。 |
 
+### 1.1 已有私有校准资产：把公开源码跑起来
+
+如果你只下载了本公开仓库，但已经从项目作者处单独拿到私有校准资产，可以按下列步骤把两者结合。这里说的“私有校准资产”是指 §3.0 列出的 **7 个校准文件**（含两个 `.npz` bundle）；仅有 2021–2024 年原始观测表或参考 Excel 还不够。
+
+下文以仓库名为 `IRI_S2S_Workbench`、地址为 `https://github.com/YangJ1120/IRI_S2S_Workbench.git` 为例；如果实际仓库地址不同，请替换相应 URL。
+
+1. 下载源码并进入仓库根目录（即包含 `README.md`、`requirements.txt` 和 `s2s_app` 文件夹的目录）：
+
+   ```powershell
+   git clone https://github.com/YangJ1120/IRI_S2S_Workbench.git
+   cd IRI_S2S_Workbench
+   ```
+
+   也可以在 GitHub 页面点 **Code → Download ZIP**，解压后进入该目录。
+
+2. 把私有交付中的 7 个文件按原文件名复制到 `assets\calibration\`，即：
+
+   ```text
+   assets\calibration\aggregation_weight_matrix.csv
+   assets\calibration\region_mapping.csv
+   assets\calibration\region_weights.npy
+   assets\calibration\obs_daily_4pt_2021-2024.csv
+   assets\calibration\obs_monthly_climatology_C.csv
+   assets\calibration\control_bundle.npz
+   assets\calibration\perturbed_member_bundle.npz
+   ```
+
+   该目录的 `README.md` 是公开说明，**不要覆盖**；文件名、大小写和目录层级都要与上表一致。以上 7 个数据文件已被 `.gitignore` 忽略，不要在仓库里用 `git add -f` 强制添加它们，也不要上传到公开仓库。复制完成后可执行 `git status --short`，应当看不到这些校准文件（工作区为干净状态）。
+
+3. 在仓库根目录创建 Python 3.12 虚拟环境并安装依赖：
+
+   ```powershell
+   py -3.12 -m venv .venv
+   .venv\Scripts\python.exe -m pip install -r requirements.txt
+   ```
+
+4. 先把私有资产放到位的自检跑一遍：
+
+   ```powershell
+   .venv\Scripts\python.exe -m unittest discover -s tests -v
+   ```
+
+   正确放入 7 个文件时应当 **10 项测试全部通过**。如果结果里有 2 项 `skipped`，说明 `assets\calibration\` 中的私有校准文件不完整或放错位置。
+
+5. 启动图形界面：
+
+   ```powershell
+   .venv\Scripts\python.exe main.py
+   ```
+
+   后面的用法与 §1–§2 相同：填写 IRI 账号（或只做本地步骤），选起报日、下载范围、成员模式和绘图时效，再点「一键运行」。默认输出在本仓库的 `outputs\` 下，也可在界面里换目录。命令行用法见 §5。
+
+6. 只有在需要生成 `.exe` 时才需要按 §6 重新打包。打包会把当时的 `assets\`（包括私有校准资产）一起放进 `dist\IRI_S2S_Workbench\`；这个打包目录和 zip **只能私下给授权用户**，不要提交或上传到公开仓库。
+
+如果你拿到的是完整的私有便携版 zip，则不需要执行上述 1–6 步，直接按 §1 解压运行即可。
+
 ## 2. 输出内容
 
 以 2026-12-23 全部成员为例：
