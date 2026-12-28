@@ -1,0 +1,23 @@
+# Local environment / build / runtime artifacts (do not commit)
+.venv/
+build/
+dist/
+outputs/
+__pycache__/
+*.py[cod]
+*.spec
+*.log
+*.zip
+_scratch*/
+tools/
+
+# Never commit runtime credentials or user settings
+credentials.bin
+settings.json
+*.part
+
+# Private calibration assets: 2021–2024 observation aggregates, regional
+# weights and calibration bundles are NOT part of the public repository.
+# Only the explanatory README (and optionally this .gitignore rule) is public.
+assets/calibration/*
+!assets/calibration/README.md
